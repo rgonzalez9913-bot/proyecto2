@@ -1,0 +1,190 @@
+@media (max-width: 900px) {
+
+    /* Ocultar elementos decorativos en tablets/móviles grandes */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================================
+   DISEÑO SMART APP APPLE STYLE SOLO PARA CELULARES
+   ========================================================================= */
+@media (max-width: 600px) {
+    body {
+        background-color: #292b34;
+        /* Fondo Smart Home oscuro */
+        background-image: none;
+    }
+
+    .app-container {
+        padding: 0.5rem;
+    }
+
+    .top-nav {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0.5rem 0.5rem 0 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .brand h1 {
+        font-size: 1.25rem;
+        color: white;
+    }
+
+    .subtitle {
+        display: none;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .column-header {
+        margin-bottom: 0.5rem;
+        padding-bottom: 0;
+    }
+
+    .column-header h2 {
+        font-size: 1.1rem;
+        font-weight: 500;
+        opacity: 0.9;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .header-decoration {
+        display: none;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        /* Diseño 2x2 tipo smart home */
+        gap: 0.5rem;
+    }
+
+    .card {
+        padding: 0.75rem !important;
+        border-radius: 20px !important;
+        border: none !important;
+        /* Quitar bordes para imitar el diseño plano */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 120px;
+        box-shadow: none !important;
+    }
+
+    /* Colores pastel personalizados del diseño de referencia para cada tarjeta */
+    .card:nth-child(6n+1) {
+        background-color: #857085 !important;
+    }
+
+    .card:nth-child(6n+2) {
+        background-color: #de9c9e !important;
+    }
+
+    .card:nth-child(6n+3) {
+        background-color: #608182 !important;
+    }
+
+    .card:nth-child(6n+4) {
+        background-color: #655f75 !important;
+    }
+
+    .card:nth-child(6n+5) {
+        background-color: #a47f70 !important;
+    }
+
+    .card:nth-child(6n+6) {
+        background-color: #769ccb !important;
+    }
+
+    /* Sobreescribir el texto rojo/verde/amarillo de desktop a color Blanco para contraste */
+    .card-title,
+    .card-time,
+    .card-time-unit,
+    .card-footer,
+    .card-footer i,
+    .card-title i,
+    .card-notes,
+    .card-notes i {
+        color: white !important;
+        background: transparent !important;
+    }
+
+    .card-title {
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-bottom: -5px;
+    }
+
+    .card-title i {
+        background: rgba(0, 0, 0, 0.25) !important;
+        /* Circulo semi-transpirante atras del icono */
+        border-radius: 50%;
+        padding: 4px;
+        width: 26px;
+        height: 26px;
+    }
+
+    .card-body {
+        flex-direction: column;
+        gap: 0;
+        margin: 0.25rem 0;
+    }
+
+    .card-time {
+        font-size: 1.5rem !important;
+        font-weight: 600 !important;
+        margin-top: 10px;
+    }
+
+    .card-footer {
+        padding-top: 0.5rem;
+        border-top: none !important;
+        font-size: 0.7rem !important;
+        opacity: 0.9;
+        flex-direction: column;
+    }
+
+    .status-indicator,
+    .status-green,
+    .status-yellow,
+    .status-red {
+        box-shadow: none !important;
+        background: transparent !important;
+        border: none !important;
+    }
+
+    .filter-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.75rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: none;
+    }
+
+    .filter-btn.active {
+        background: rgba(0, 0, 0, 0.3);
+    }
+
+    .controls {
+        flex-direction: row;
+        gap: 0.5rem;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    .status-bar {
+        justify-content: space-between;
+        padding: 0 0.5rem;
+        margin-bottom: 1rem;
+    }
+}

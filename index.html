@@ -1,23 +1,122 @@
 <!DOCTYPE html>
 <html lang="es">
 
-  <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>BorderFlow | Tiempo de Espera</title>
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="style.css?v=2.0">
-      <link rel="stylesheet" href="mobile.css?v=2.0">
-      <meta name="theme-color" content="#292b34">
-      <link rel="manifest" href="manifest.json">
-      <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/lucide-icons/lucide@main/icons/map-pin.svg">
-      <!-- Lucide icons for clean, premium iconography -->
-      <script src="https://unpkg.com/lucide@latest"></script>
-      <script>
-                // Register Service Worker for PWA
-                if ('serviceWorker' in navigator) {
-                              window.addEventListener('load', () => {
-                                      </script></title>
-  </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorderFlow | Tiempo de Espera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="stylesheet" href="mobile.css?v=2.0">
+    <meta name="theme-color" content="#292b34">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/lucide-icons/lucide@main/icons/map-pin.svg">
+    <!-- Lucide icons for clean, premium iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js?v=2.1').then(registration => {
+                    console.log('ServiceWorker registration successful');
+                }).catch(err => {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar or Topbar (Flex header for simplicity on mobile/desktop) -->
+        <header class="top-nav glass-panel">
+            <div class="brand">
+                <i data-lucide="map-pin" class="brand-icon"></i>
+                <div class="brand-text">
+                    <h1>Cruzes de Garitas en Tijuana</h1>
+                    <p class="subtitle">Monitoreo Real-time AI</p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="Todos">Todos</button>
+                    <button class="filter-btn" data-filter="Carro"><i data-lucide="car"></i> Carros</button>
+                    <button class="filter-btn" data-filter="Peatonal"><i data-lucide="footprints"></i> Peatonal</button>
+                    <button class="filter-btn" data-filter="Motos"><i data-lucide="bike"></i> Motos</button>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-report" style="cursor: default;">
+                        <i data-lucide="message-circle-warning"></i>
+                        <span>Grupo de Facebook (COMO ESTA LA LINEA EN TIJUANA)</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="status-bar">
+
+            <div class="timestamp">
+                <i data-lucide="clock"></i>
+                <span id="last-updated">Actualizando...</span>
+            </div>
+        </div>
+
+        <!-- Main Dashboard View -->
+        <main class="dashboard-grid">
+            <!-- San Ysidro Column -->
+            <section class="border-column">
+                <div class="column-header">
+                    <h2>San Ysidro</h2>
+                    <div class="header-decoration"></div>
+                </div>
+                <div class="cards-container" id="san-ysidro-container">
+                    <!-- Cards will be injected here by app.js -->
+                </div>
+            </section>
+
+            <!-- Otay Column -->
+            <section class="border-column">
+                <div class="column-header">
+                    <h2>Otay Mesa</h2>
+                    <div class="header-decoration"></div>
+                </div>
+                <div class="cards-container" id="otay-container">
+                    <!-- Cards will be injected here by app.js -->
+                </div>
+            </section>
+
+            <!-- Tecate Column -->
+            <section class="border-column">
+                <div class="column-header">
+                    <h2>Tecate</h2>
+                    <div class="header-decoration"></div>
+                </div>
+                <div class="cards-container" id="tecate-container">
+                    <!-- Cards will be injected here by app.js -->
+                </div>
+            </section>
+            <!-- Legal Disclaimer Footer -->
+            <footer class="legal-footer">
+                <p>
+                    Estimaciones comunitarias (Obtenidas de Facebook). No oficial. El tiempo
+                    real puede variar según criterios de CBP.
+                </p>
+                <div style="margin-top: 15px; text-align: center;">
+                    <a href="https://www.tiktok.com/@ricardogt89?_r=1&_t=ZS-94Kt0fFc7ef" target="_blank"
+                        rel="noopener noreferrer"
+                        style="color: var(--text-secondary); text-decoration: none; font-size: 0.75rem;">
+                        creado por <span style="font-weight: 600; color: white;">Ricardo Gonzalez</span> con IA 🤖
+                    </a>
+                </div>
+            </footer>
+    </div>
+
+    <script src="app.js?v=2.0"></script>
+</body>
+
+</html>
